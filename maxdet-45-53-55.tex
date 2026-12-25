@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\circm}{\operatorname{circ}}
+
+\title{New lower bounds for the Hadamard maximal\\ determinant problem in orders 45, 53 and 55}
+\author{Marcel Koza}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D(n)$ be the largest absolute value of the determinant of an $n\times n$ matrix with entries $\pm1$.
+We give matrices showing that
+$D(45)\ge 2^{50}\cdot 3^{7}\cdot 61^{3}\cdot 131^{3}\cdot 211^{3}$,
+$D(53)\ge 2^{53}\cdot 13^{24}\cdot 17\cdot 41$ and
+$D(55)\ge 2^{78}\cdot 3^{33}\cdot 5^{12}$.
+These exceed the previously known lower bounds by $1.869\%$, $2.124\%$ and $0.875\%$.
+The matrices of orders 45 and 55 are $3\times3$ arrays of circulant matrices, the second with one border row and column.
+The matrix of order 53 was found by local search starting from bordered Hadamard matrices of order 52.
+All determinants were computed in exact integer arithmetic, and the matrices are distributed with this note.
+\end{abstract}
+
+\section{Background}
+
+Hadamard~\cite{Had93} proved $D(n)\le n^{n/2}$, with equality only for Hadamard matrices.
+For odd $n$, Barba~\cite{Bar33} proved
+\[
+  D(n)^2\le (2n-1)(n-1)^{n-1},
+\]
+and for $n\equiv 3\pmod 4$ Ehlich~\cite{Ehl64} proved the stronger bound $D(n)^2\le\max_s G_s(n)$, where, with $r=\lfloor n/s\rfloor$, $v=n-rs$ and $u=s-v$,
+\[
+  G_s(n)=(n-3)^{n-s}(n-3+4r)^{u}(n+1+4r)^{v}\Bigl(1-\frac{ur}{n-3+4r}-\frac{v(r+1)}{n+1+4r}\Bigr).
+\]
+We write $B(n)$ for the applicable bound: Barba's for $n=45,53$ and Ehlich's for $n=55$, where the maximum is attained at $s=6$, so that $B(55)^2=G_6(55)=4\cdot 769\cdot 52^{49}\cdot 88^{4}$.
+Sharper upper bounds are known for $n=45$ and $53$: Leaps in Bounds~\cite{LiB} lists $D(45)\le 99\cdot 11^{21}\cdot 2^{44}$ and $D(53)\le 129\cdot 13^{25}\cdot 2^{52}$, attributed to~\cite{BOOZ11}.
+We nevertheless give ratios to $B(n)$, as in the tables of Orrick and Solomon~\cite{OS}.
+Every determinant of an $n\times n$ $\pm1$ matrix is divisible by $2^{n-1}$, and lower bounds are usually quoted as $d\cdot 2^{n-1}$.
+For the history of the problem and the known constructions see the survey~\cite{BEHO21}.
+The best known values for $n\le 119$ were collected by Orrick and Solomon~\cite{OS}; current values are tracked by Leaps in Bounds~\cite{LiB}.
+
+\section{Results}
+
+\begin{theorem}
+The matrices $M_{45}$, $M_{53}$ and $M_{55}$ described in Section~\ref{sec:constructions} and given in the accompanying files satisfy
+\begin{align*}
+  \lvert\det M_{45}\rvert &= 2^{44}\cdot\bigl(2^{6}\cdot 3^{7}\cdot 61^{3}\cdot 131^{3}\cdot 211^{3}\bigr) = 11803187987795941461612556860247769088,\\
+  \lvert\det M_{53}\rvert &= 2^{52}\cdot\bigl(1394\cdot 13^{24}\bigr) = 3407712941989039889022618263803131346565464064,\\
+  \lvert\det M_{55}\rvert &= 2^{54}\cdot\bigl(2^{24}\cdot 3^{33}\cdot 5^{12}\bigr) = 410186270246002225336426103593500672000000000000.
+\end{align*}
+\end{theorem}
+
+Table~\ref{tab:compare} compares these values with the previous lower bounds.
+The previous values for orders 45 and 53 are $89\cdot 11^{21}\cdot 2^{44}$ and $105\cdot 13^{25}\cdot 2^{52}$, whose ratios to Barba's bound are $\sqrt{89}/11$ and $\sqrt{105}/13$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rlllrl@{}}
+\toprule
+$n$ & previous $d$ & source & new $d$ & gain & ratio $\lvert\det\rvert/B(n)$\\
+\midrule
+45 & $89\cdot 11^{21}$ & \cite{BOOZ11} & $2^{6}\cdot 3^{7}\cdot 61^{3}\cdot 131^{3}\cdot 211^{3}$ & $1.869\%$ & $0.857634\to 0.873666$\\
+53 & $105\cdot 13^{25}$ & \cite{OSDS03} & $1394\cdot 13^{24}$ & $2.124\%$ & $0.788226\to 0.804973$\\
+55 & $2^{11}\cdot 5^{2}\cdot 7^{6}\cdot 17^{6}\cdot 37\cdot 127^{6}$ & \cite{Rok05} & $2^{24}\cdot 3^{33}\cdot 5^{12}$ & $0.875\%$ & $0.859320\to 0.866843$\\
+\bottomrule
+\end{tabular}
+\caption{Lower bounds $D(n)\ge d\cdot 2^{n-1}$ before and after this note. The gain is $d_{\mathrm{new}}/d_{\mathrm{prev}}-1$. Gains and ratios are truncated, not rounded.}
+\label{tab:compare}
+\end{table}
+
+As of 25 December 2026 the previous values above were still the largest listed by Leaps in Bounds~\cite{LiB} and by the catalogue at \url{https://github.com/mizopl/hadamard-maxdet}, and we found no later publication for these orders.
+
+\section{Constructions}\label{sec:constructions}
+
+For $c=(c_0,\dots,c_{p-1})\in\{\pm1\}^p$ let $\circm(c)$ be the $p\times p$ matrix with entry $c_{(j-i)\bmod p}$ in row $i$ and column $j$ ($0\le i,j<p$).
+We describe $c$ by the set $N(c)=\{k: c_k=-1\}$.
+
+\subsection{Orders 45 and 55}
+
+Let $p=15$. Then
+\[
+  M_{45}=\begin{pmatrix}
+  \circm(c_{11}) & \circm(c_{12}) & \circm(c_{13})\\
+  \circm(c_{21}) & \circm(c_{22}) & \circm(c_{23})\\
+  \circm(c_{31}) & \circm(c_{32}) & \circm(c_{33})
+  \end{pmatrix},
+\]
+with the sets $N(c_{ij})$ given in Table~\ref{tab:n45}.
+Let $p=18$, let $C=[\circm(c_{ij})]_{i,j=1}^{3}$ with $N(c_{ij})$ from Table~\ref{tab:n55}, let $\mathbf 1$ be the all-ones vector of length 18, and put
+\[
+  M_{55}=\begin{pmatrix}
+  C & \mathbf 1_{54}\\
+  \bigl(\mathbf 1^{\mathsf T},\ \mathbf 1^{\mathsf T},\ -\mathbf 1^{\mathsf T}\bigr) & -1
+  \end{pmatrix}.
+\]
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+$i=1$ & $\{0,3,5,7,8,11,13,14\}$ & $\{0,1,3,4,7,8,13,14\}$ & $\{2,3,5,7,8,9,10,11,12,13,14\}$\\
+$i=2$ & $\{2,3,4,8,10,11,13,14\}$ & $\{1,2,5,6,7,8,9,10,11,12,14\}$ & $\{3,4,7,9,10,11,12,14\}$\\
+$i=3$ & $\{2,3,4,14\}$ & $\{0,1,4,6,8,9,13\}$ & $\{0,1,5,6,7,9,12\}$\\
+\bottomrule
+\end{tabular}
+\caption{The sets $N(c_{ij})$ for $M_{45}$ ($p=15$).}
+\label{tab:n45}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $j=1$ & $j=2$ & $j=3$\\
+\midrule
+$i=1$ & $\{0,1,2,3,5,6,7,9,12,14,17\}$ & $\{2,4,5,6,7,9,12,15,16\}$ & $\{0,2,6,7,8,11,12,14,15,16,17\}$\\
+$i=2$ & $\{1,6,7,8,9,10,11,15,16\}$ & $\{2,3,5,8,9,15,17\}$ & $\{2,6,9,11,13,14,16\}$\\
+$i=3$ & $\{1,4,7,10,11,15,17\}$ & $\{0,1,2,4,5,6,11,13,14,15,16\}$ & $\{0,1,2,3,8,11,13,14,17\}$\\
+\bottomrule
+\end{tabular}
+\caption{The sets $N(c_{ij})$ for $M_{55}$ ($p=18$).}
+\label{tab:n55}
+\end{table}
+
+Both matrices were found by tabu search over the nine first rows.
+The determinant was evaluated through the discrete Fourier transform.
+Let $\omega=e^{2\pi i/p}$ and $\hat c(z)=\sum_k c_k z^k$, and let $X(z)$ be the $3\times3$ matrix with entries $\hat c_{ij}(z)$. Then
+\[
+  \det\,[\circm(c_{ij})]_{i,j=1}^{3}=\prod_{t=0}^{p-1}\det X(\omega^{t}).
+\]
+A border row and column that are constant on each block change only the factor for $t=0$.
+For $M_{55}$ that factor becomes $\det\begin{pmatrix} X(1) & a\\ p\,b^{\mathsf T} & -1\end{pmatrix}$ with $a=(1,1,1)^{\mathsf T}$ and $b=(1,1,-1)^{\mathsf T}$.
+Changing one entry of a first row is then a rank-one update of every $X(\omega^t)$.
+Floating-point values were used only to guide the search; the final matrices were checked in exact arithmetic (Section~\ref{sec:verification}).
+
+\subsection{Order 53}
+
+The search for $M_{53}$ started from Hadamard matrices $H$ of order $52$ obtained from the Goethals--Seidel array~\cite{GS70} with four circulants of order 13.
+For each $H$ it chose three rows and three columns whose $3\times3$ intersection has rank one, that is, becomes the all-ones block after changing the signs of some rows and columns. This is the doubly 3-normalized setting used by Brent, Orrick, Osborn and Zimmermann~\cite{BOOZ11} for the previous record in order 45.
+From such a choice it formed a $\pm1$ matrix of order 53 by changing the signs of entries in the chosen rows and columns and adding one row and one column.
+It then changed signs greedily, first in parts of one further row and column and then in single entries, as long as $\lvert\det\rvert$ increased.
+$M_{53}$ is the best matrix found.
+We do not claim any further structure for it.
+
+\section{Verification}\label{sec:verification}
+
+For each matrix the determinant was computed by fraction-free Gaussian elimination (Bareiss) in integer arithmetic.
+It was recomputed by three other methods, in a separate program sharing no code with the first: Gaussian elimination over $\mathbb Q$, elimination modulo six primes below $2^{61}$ combined by the Chinese remainder theorem, and the Bareiss routine of SymPy.
+All four methods give the values in the theorem.
+Each value is divisible by $2^{n-1}$ and is smaller than $B(n)$, and for $n=45,53$ also smaller than the sharper bounds above.
+The ratios and gains in Table~\ref{tab:compare} were computed from the exact integers.
+The matrices $M_{45}$ and $M_{55}$ were also rebuilt from Tables~\ref{tab:n45} and~\ref{tab:n55} and compared entry by entry with the files.
+
+\section{Files}
+
+The following files accompany this note:
+\texttt{maxdet\_45.txt}, \texttt{maxdet\_53.txt} and \texttt{maxdet\_55.txt}, one row per line with \texttt{+} for $1$ and \texttt{-} for $-1$;
+\texttt{verify.py}, which computes $\lvert\det\rvert$ by Bareiss elimination using only the Python standard library and compares it with a given value;
+\texttt{check\_independent.py}, the second program;
+and \texttt{construct.py}, which rebuilds $M_{45}$ and $M_{55}$ from the tables above.
+The note and the files are archived at \url{https://doi.org/10.5281/zenodo.25624837}.
+
+\section*{Computation}
+
+The searches ran on NVIDIA T4 GPUs provided by Kaggle.
+
+\begin{thebibliography}{99}
+\bibitem{Bar33} G.~Barba, Intorno al teorema di Hadamard sui determinanti a valore massimo, \emph{Giornale di Matematiche di Battaglini} 71 (1933) 70--86.
+\bibitem{BOOZ11} R.~P. Brent, W.~P. Orrick, J.~Osborn and P.~Zimmermann, Maximal determinants and saturated D-optimal designs of orders 19 and 37, arXiv:1112.4160 (2011).
+\bibitem{BEHO21} P.~Browne, R.~Egan, F.~Hegarty and P.~\'O~Cath\'ain, A survey of the Hadamard maximal determinant problem, \emph{Electronic Journal of Combinatorics} 28(4) (2021) P4.41.
+\bibitem{Ehl64} H.~Ehlich, Determinantenabsch\"atzungen f\"ur bin\"are Matrizen mit $N\equiv 3\bmod 4$, \emph{Mathematische Zeitschrift} 84 (1964) 438--447.
+\bibitem{GS70} J.-M. Goethals and J.~J. Seidel, A skew Hadamard matrix of order 36, \emph{Journal of the Australian Mathematical Society} 11 (1970) 343--344.
+\bibitem{Had93} J.~Hadamard, R\'esolution d'une question relative aux d\'eterminants, \emph{Bulletin des Sciences Math\'ematiques} 17 (1893) 240--246.
+\bibitem{LiB} D.~Munro and Leaps in Bounds contributors, Leaps in Bounds: progress on mathematical constants (2026), \href{https://doi.org/10.5281/zenodo.25587743}{doi:10.5281/zenodo.25587743}, data as of 25 December 2026.
+\bibitem{OS} W.~P. Orrick and B.~Solomon, The Hadamard maximal determinant problem, website, Indiana University (last modified 17 October 2012; Internet Archive snapshot of 2019).
+\bibitem{OSDS03} W.~P. Orrick, B.~Solomon, R.~Dowdeswell and W.~D. Smith, New lower bounds for the maximal determinant problem, arXiv:math/0304410 (2003).
+\bibitem{Rok05} T.~Rokicki, New determinant records from circulant pairs, web page (2005), Internet Archive snapshot of 21 December 2019, \url{https://web.archive.org/web/20191221101858/http://tomas.rokicki.com/newrec.html}.
+\end{thebibliography}
+
+\end{document}
